@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: crawler-service
+  namespace: crawler
+spec:
+  type: ClusterIP
+  selector:
+    app: synergychat-crawler  #come back to this.
+  ports:
+    - #nodePort: 30000
+      protocol: TCP 
+      port: 80  # ask why ""
+      targetPort: 8080
